@@ -53,13 +53,13 @@ FAQ: [
 ],
 MAP_SRC: 'https://maps.google.com/maps?q=Kailua-Kona,HI&output=embed',
 MAP_LINK: 'https://maps.google.com/?q=Kailua-Kona,HI',
-HERO: { desk: '9rmmWq', phone: '', side: '' },   /* 2026-12-07 owner: front photo = the sunset one with the two couples */
+HERO: { desk: 'yeJPWr', phone: '', side: '' },   /* 2026-12-07 owner picked the sunset silhouette couple as the main photo */
 PICKS: {
 intro: ['1Xlz5D', 'aWpnaR', 'Mrl4wj'],
 capture: ['eVEWLZ', 'v4z7nk', 'ElqrjR', 've6X4W', 'bv3X8e'],   /* 2026-12-07 owner loves the ring close-up on green: Proposals tile */
 quote: 'wqmm5E', how: 'ErKp9R', why: 'J7qKDD', faq: 'GrMw9J', band: 'ye8Wja',
 mosaic: ['R5a1bO', 'rMlw0R', '3dw4J3', 'YO4rEQ', 'ErAVR7', 'ZjyPlm', '7rWELV', '6r94ok'],
-ig: ['yeJPWr', 'RrnbdM', 'Mrmmp6', 'nmPPjy', 'wa8qZm', '7rPPr9']
+ig: ['9rmmWq', 'RrnbdM', 'Mrmmp6', 'nmPPjy', 'wa8qZm', '7rPPr9']
 },
 QUOTE_SHIFT: '0',   /* computers: the quote photo starts this far left of the screen, so the family sits left of the words ('0' = off) */
 PAGE_PHOTOS: { services: 'bQD6Vz', contact: 'o3eP03', portfolio: '3dwjVw', gallery: 'QYorPW', endband: '9rOl0P' },
@@ -73,11 +73,11 @@ yeJPWr: '50% 50%', RrnbdM: '62% 50%', Mrmmp6: '62% 50%', nmPPjy: '28% 50%', wa8q
 bQD6Vz: '50% 60%', o3eP03: '45% 88%', '3dwjVw': '55% 62%', QYorPW: '50% 60%', '9rOl0P': '50% 55%',
 '7mba0r': '50% 55%', DlXwVW: '45% 50%', j1GkzM: '45% 60%', rWmp1V: '50% 60%', '593dEo': '50% 60%', pznAzo: '50% 55%'
 },
-POS_PHONE: { wqmm5E: '24% 50%', '9rmmWq': '48% 50%', ve6XbL: '50% 38%' },
-/* 2026-12-07 owner: Huq photos looked low-res. Full-quality copies from his 'Huq Finals' folder are hosted next to this script
-   (huq-<file>-<width>.jpg, widths 500/1000/1500/2500/3391) and replace Pixieset's copies wherever our sections use them. */
-HIRES: { '9rmmWq': 'C63A4548', wqmm5E: 'C63A4259', nmPPjy: 'C63A4338', Mrmmp6: 'C63A3388', '7rPPr9': 'C63A5265', GrppOa: 'C63A5223',
-z5KKXl: 'C63A5022', m1vvzj: 'C63A4775', yeooR8: 'C63A4167', WZvv0v: 'C63A3116', dyKKqD: 'C63A2921', XrPPLX: 'C63A2803', Yryy3Q: 'C63A3913' },
+POS_PHONE: { wqmm5E: '24% 50%', '9rmmWq': '48% 50%', ve6XbL: '50% 38%', yeJPWr: '74% 50%' },
+/* 2026-12-07 owner: some photos looked low-res. Full-quality copies made from his own color-matched originals
+   (google ads / VICK finals / Greinart Final / Garza / McDonald Final / Haase Final / proposal final / Downloads) are hosted next to
+   this script as <name>-<width>.jpg and replace Pixieset's copies wherever our sections use them. Format: 'name|widths'. */
+HIRES: { '3dw4J3': 'hi-C63A6195|500,1000,1500,2500', '3dwjVw': 'hi-C63A7034|500,1000,1500,2500', '6r94ok': 'hi-C63A6655|500,1000,1500,2500', '7rPPr9': 'huq-C63A5265|500,1000,1500,2500', '9rOl0P': 'hi-C63A7054|500,1000,1500,2500', '9rmmWq': 'huq-C63A4548|500,1000,1500,2500', DlXwVW: 'hi-IMG_8842|500,1000,1500,2500', ElqrjR: 'hi-C63A7670|500,1000,1500,2500', GrMw9J: 'hi-C63A7016|500,1000,1500', J7qKDD: 'hi-C63A9031|500,1000,1500,2500', Mrmmp6: 'huq-C63A3388|500,1000,1500,2500', QYorPW: 'hi-IMG_3365|500,1000,1500,2500', R5a1bO: 'hi-374A0642|500,1000,1500,2500', RrnbdM: 'hi-C63A7032|500,1000,1500,2500', YO4rEQ: 'hi-IMG_3600|500,1000,1500,2500', ZjyPlm: 'hi-IMG_8483|500,1000,1500', bQD6Vz: 'hi-374A0573|500,1000,1500,2500', bv3X8e: 'hi-C63A6801|500,1000,1500', eVEWLZ: 'hi-374A0727|500,1000,1500,2500', j1GkzM: 'hi-374A0554|500,1000,1500,2500', nmPPjy: 'huq-C63A4338|500,1000,1500,2500', o3eP03: 'hi-IMG_8975|500,1000,1500,2500', pznAzo: 'hi-C63A6901|500,1000,1500,2500', rMlw0R: 'hi-IMG_8553|500,1000,1500', rWmp1V: 'hi-C63A8788|500,1000,1500,2500', v4z7nk: 'hi-C63A6953|500,1000,1500', wa8qZm: 'hi-C63A9816|500,1000,1500,2500', wqmm5E: 'huq-C63A4259|500,1000,1500,2500', yeJPWr: 'hi-C63A6975|500,1000,1500,2500,3391' },
 URLS: {
 wqmm5E: 'C63A4259|1.5|bc08c7b0|47fd359c|26ed2cc1|10b09258|201f74d5',
 '9rmmWq': 'C63A4548|1.5|1c11efaf|e7e41d83|86f404de|b0a9ba47|80065cca',
@@ -233,7 +233,8 @@ var HIBASE = ((D.getElementById('cc-v2-js') || {}).src || '').replace(/cc\.js(\?
 function hostHi(im) {
 var f = im && CFG.HIRES && CFG.HIRES[im.id];
 if (!f || !HIBASE || im.hi) return im;
-[500, 1000, 1500, 2500, 3391].forEach(function (w) { im.set[w] = HIBASE + 'huq-' + f + '-' + w + '.jpg'; });
+f = f.split('|');
+f[1].split(',').forEach(function (w) { im.set[w] = HIBASE + f[0] + '-' + w + '.jpg'; });
 im.hi = 1;
 return im;
 }
