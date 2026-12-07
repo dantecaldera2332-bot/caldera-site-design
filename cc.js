@@ -53,15 +53,15 @@ FAQ: [
 ],
 MAP_SRC: 'https://maps.google.com/maps?q=Kailua-Kona,HI&output=embed',
 MAP_LINK: 'https://maps.google.com/?q=Kailua-Kona,HI',
-HERO: { desk: 'wqmm5E', phone: '', side: 'right' },
+HERO: { desk: '9rmmWq', phone: '', side: '' },   /* 2026-12-07 owner: front photo = the sunset one with the two couples */
 PICKS: {
 intro: ['1Xlz5D', 'aWpnaR', 'Mrl4wj'],
-capture: ['eVEWLZ', 'v4z7nk', 'MyXAj6', 've6X4W', 'bv3X8e'],   /* 3rd was 'ElqrjR' (ring close-up) */
-quote: '9rmmWq', how: 'ErKp9R', why: 'J7qKDD', faq: 'GrMw9J', band: 'ye8Wja',
+capture: ['eVEWLZ', 'v4z7nk', 'ElqrjR', 've6X4W', 'bv3X8e'],   /* 2026-12-07 owner loves the ring close-up on green: Proposals tile */
+quote: 'wqmm5E', how: 'ErKp9R', why: 'J7qKDD', faq: 'GrMw9J', band: 'ye8Wja',
 mosaic: ['R5a1bO', 'rMlw0R', '3dw4J3', 'YO4rEQ', 'ErAVR7', 'ZjyPlm', '7rWELV', '6r94ok'],
 ig: ['yeJPWr', 'RrnbdM', 'Mrmmp6', 'nmPPjy', 'wa8qZm', '7rPPr9']
 },
-QUOTE_SHIFT: '-20%',   /* computers: the quote photo starts this far left of the screen, so the family sits left of the words ('0' = off) */
+QUOTE_SHIFT: '0',   /* computers: the quote photo starts this far left of the screen, so the family sits left of the words ('0' = off) */
 PAGE_PHOTOS: { services: 'bQD6Vz', contact: 'o3eP03', portfolio: '3dwjVw', gallery: 'QYorPW', endband: '9rOl0P' },
 SERVICE_PHOTOS: ['7mba0r', 'DlXwVW', 'j1GkzM', 'rWmp1V', '593dEo', 'pznAzo'],
 POS: {
@@ -73,7 +73,11 @@ yeJPWr: '50% 50%', RrnbdM: '62% 50%', Mrmmp6: '62% 50%', nmPPjy: '28% 50%', wa8q
 bQD6Vz: '50% 60%', o3eP03: '45% 88%', '3dwjVw': '55% 62%', QYorPW: '50% 60%', '9rOl0P': '50% 55%',
 '7mba0r': '50% 55%', DlXwVW: '45% 50%', j1GkzM: '45% 60%', rWmp1V: '50% 60%', '593dEo': '50% 60%', pznAzo: '50% 55%'
 },
-POS_PHONE: { wqmm5E: '24% 50%', '9rmmWq': '50% 40%', ve6XbL: '50% 38%' },
+POS_PHONE: { wqmm5E: '24% 50%', '9rmmWq': '48% 50%', ve6XbL: '50% 38%' },
+/* 2026-12-07 owner: Huq photos looked low-res. Full-quality copies from his 'Huq Finals' folder are hosted next to this script
+   (huq-<file>-<width>.jpg, widths 500/1000/1500/2500/3391) and replace Pixieset's copies wherever our sections use them. */
+HIRES: { '9rmmWq': 'C63A4548', wqmm5E: 'C63A4259', nmPPjy: 'C63A4338', Mrmmp6: 'C63A3388', '7rPPr9': 'C63A5265', GrppOa: 'C63A5223',
+z5KKXl: 'C63A5022', m1vvzj: 'C63A4775', yeooR8: 'C63A4167', WZvv0v: 'C63A3116', dyKKqD: 'C63A2921', XrPPLX: 'C63A2803', Yryy3Q: 'C63A3913' },
 URLS: {
 wqmm5E: 'C63A4259|1.5|bc08c7b0|47fd359c|26ed2cc1|10b09258|201f74d5',
 '9rmmWq': 'C63A4548|1.5|1c11efaf|e7e41d83|86f404de|b0a9ba47|80065cca',
@@ -225,7 +229,15 @@ var p = s.split('|'), r = +p[1] || 1.5, set = {};
 [300, 500, 1000, 1500, 2500].forEach(function (w, i) { set[w] = CDN + id + '/' + p[0] + '-' + p[2 + i] + '-' + w + '.jpg'; });
 return { id: id, set: set, w: 1500, h: Math.round(1500 / r), o: orient(1500, 1500 / r) };
 }
-function getImg(id) { return IMG[id] || fromCfg(id); }
+var HIBASE = ((D.getElementById('cc-v2-js') || {}).src || '').replace(/cc\.js(\?.*)?$/, '');
+function hostHi(im) {
+var f = im && CFG.HIRES && CFG.HIRES[im.id];
+if (!f || !HIBASE || im.hi) return im;
+[500, 1000, 1500, 2500, 3391].forEach(function (w) { im.set[w] = HIBASE + 'huq-' + f + '-' + w + '.jpg'; });
+im.hi = 1;
+return im;
+}
+function getImg(id) { return hostHi(IMG[id] || fromCfg(id)); }
 function resolve(id, shape) {
 var im = id && getImg(id);
 if (im && !USED[im.id]) { USED[im.id] = 1; return im; }
@@ -236,10 +248,10 @@ ORDER.some(function (k) { if (USED[k] || RES[k] || (needShape && IMG[k].o !== ne
 if (shape) find(shape);
 if (!pick) find(null);
 if (pick) USED[pick.id] = 1;
-return pick;
+return hostHi(pick);
 }
 function srcsetOf(im, min, max) {
-return [300, 500, 1000, 1500, 2500].filter(function (w) { return im.set[w] && w >= (min || 500) && (!max || w <= max); })
+return [300, 500, 1000, 1500, 2500, 3391].filter(function (w) { return im.set[w] && w >= (min || 500) && (!max || w <= max); })
 .map(function (w) { return im.set[w] + ' ' + w + 'w'; }).join(', ');
 }
 function photo(id, o) {
@@ -480,7 +492,9 @@ if (!h1.id) h1.id = 'cc-hero-h';
 var sec = h('section', { cls: 'cc-hero cc2', 'aria-labelledby': h1.id });
 if (CFG.HERO.side === 'right' && desk.id === CFG.HERO.desk) sec.classList.add('cc-hero--r');
 var pic = h('picture');
-if (pim.set[1500]) pic.appendChild(h('source', { media: '(max-width:767px), (max-height:500px)', sizes: '100vw', srcset: pim.set[1500] + ' 1500w' }));
+/* phones: the photo's height = min(100vh, 180vw), so its rendered width is 270vw; offer the 3391px copy when hosted */
+if (pim.set[1500]) pic.appendChild(h('source', { media: '(max-width:767px), (max-height:500px)', sizes: pim.set[3391] ? '270vw' : '100vw',
+srcset: pim.set[1500] + ' 1500w' + (pim.set[3391] ? ', ' + pim.set[3391] + ' 3391w' : '') }));
 var img = h('img', { cls: 'cc-hero__img', alt: '', loading: 'eager', fetchpriority: 'high', decoding: 'async', width: desk.w || null, height: desk.h || null,
 sizes: '(max-width:991px) and (orientation:portrait) 195vw, 100vw' });
 img.setAttribute('srcset', srcsetOf(desk, 1000));
