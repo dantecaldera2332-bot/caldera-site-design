@@ -62,7 +62,7 @@ mosaic: ['R5a1bO', 'rMlw0R', '3dw4J3', 'YO4rEQ', 'ErAVR7', 'ZjyPlm', '7rWELV', '
 ig: ['9rmmWq', 'RrnbdM', 'Mrmmp6', 'nmPPjy', 'wa8qZm', '7rPPr9']
 },
 QUOTE_SHIFT: '0',   /* computers: the quote photo starts this far left of the screen, so the family sits left of the words ('0' = off) */
-PAGE_PHOTOS: { services: 'bQD6Vz', contact: 'o3eP03', portfolio: '3dwjVw', gallery: 'QYorPW', endband: '9rOl0P' },
+PAGE_PHOTOS: { services: 'bQD6Vz', contact: 'pznAzo', portfolio: '3dwjVw', gallery: 'QYorPW', endband: '9rOl0P' },
 SERVICE_PHOTOS: ['7mba0r', 'DlXwVW', 'j1GkzM', 'rWmp1V', '593dEo', 'pznAzo'],
 POS: {
 '9rmmWq': '50% 40%', kLQXLn: '50% 50%', '1Xlz5D': '50% 60%', aWpnaR: '55% 55%', Mrl4wj: '50% 35%',
@@ -919,7 +919,7 @@ function pageBand(key, title) {
 var mb = D.querySelector('.main-body');
 if (!mb || D.querySelector('.cc-pageband')) return null;
 var sec = h('section', { cls: 'cc-pageband cc2', 'aria-label': title });
-var ph = photo(CFG.PAGE_PHOTOS[key], { shape: 'L', eager: true, sizes: '100vw', min: 1000, par: '.10',
+var ph = photo(CFG.PAGE_PHOTOS[key], { shape: 'L', eager: true, pos: key === 'contact' ? '50% 75%' : undefined, sizes: '100vw', min: 1000, par: '.10',
 onerror: function () { sec.classList.add('cc-pageband--noimg'); } });
 if (ph) sec.appendChild(ph); else sec.classList.add('cc-pageband--noimg');
 var isH1 = !D.querySelector('.main-body h1');
