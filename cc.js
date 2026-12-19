@@ -9,7 +9,7 @@ H.classList.add('cc-js');
 var CFG = {
 BOOK_URL: 'https://app.squareup.com/appointments/book/07uflborqsdu1v/L23JDWNHCHJ6R/start',
 IG_URL: 'https://www.instagram.com/calderacapturesphotography/',
-FB_URL: 'https://www.facebook.com/profile.php?id=61592537905477',
+FB_URL: 'https://www.facebook.com/profile.php?id=61597345979262',
 IG_HANDLE: '@calderacapturesphotography',
 PHONE: '808-319-4703',
 EMAIL: 'info@CalderaCapturesPhotography.com',
@@ -204,6 +204,7 @@ d.appendChild(h('span', { cls: 'cc-vh' }, ['5 out of 5 stars']));
 return d;
 }
 var IMG = {}, ORDER = [], USED = {}, RES = {};
+var ALT_DEFAULT = 'Big Island Hawaii photo session by Caldera Captures Photography';
 function parseSet(s) {
 var o = {};
 (s || '').split(',').forEach(function (p) { var m = p.trim().match(/^(\S+)\s+(\d+)w$/); if (m) o[m[2]] = m[1]; });
@@ -218,7 +219,7 @@ var m = ss.match(/\/site\/[^\/]+\/([A-Za-z0-9_-]+)\//);
 if (!m || IMG[m[1]]) return;
 var w = +img.getAttribute('data-width') || +img.getAttribute('width') || 0;
 var hh = +img.getAttribute('data-height') || +img.getAttribute('height') || 0;
-IMG[m[1]] = { id: m[1], set: parseSet(ss), w: w, h: hh, o: orient(w, hh) };
+IMG[m[1]] = { id: m[1], set: parseSet(ss), w: w, h: hh, o: orient(w, hh), alt: (img.getAttribute('alt') || '').trim() };
 ORDER.push(m[1]);
 });
 }
@@ -267,7 +268,7 @@ fr.style.setProperty('--pos', o.pos || CFG.POS[im.id] || '50% 50%');
 var pm = o.posPhone || CFG.POS_PHONE[im.id];
 if (pm) fr.style.setProperty('--pos-m', pm);
 if (o.par) { fr.setAttribute('data-cc-par', o.par); fr.style.setProperty('--s', o.par); }
-var img = h('img', { alt: '', decoding: 'async', loading: o.eager ? 'eager' : 'lazy', fetchpriority: o.eager ? 'high' : null,
+var img = h('img', { alt: o.alt || im.alt || ALT_DEFAULT, decoding: 'async', loading: o.eager ? 'eager' : 'lazy', fetchpriority: o.eager ? 'high' : null,
 width: im.w || null, height: im.h || null, sizes: o.sizes || '100vw' });
 img.setAttribute('srcset', srcsetOf(im, o.min, o.max));
 img.onerror = function () { fr.classList.add('cc-ph--err'); if (o.onerror) safe('img-error', function () { o.onerror(fr); }); };
@@ -496,7 +497,7 @@ var pic = h('picture');
 /* phones: the photo's height = min(100vh, 180vw), so its rendered width is 270vw; offer the 3391px copy when hosted */
 if (pim.set[1500]) pic.appendChild(h('source', { media: '(max-width:767px), (max-height:500px)', sizes: pim.set[3391] ? '270vw' : '100vw',
 srcset: pim.set[1500] + ' 1500w' + (pim.set[3391] ? ', ' + pim.set[3391] + ' 3391w' : '') }));
-var img = h('img', { cls: 'cc-hero__img', alt: '', loading: 'eager', fetchpriority: 'high', decoding: 'async', width: desk.w || null, height: desk.h || null,
+var img = h('img', { cls: 'cc-hero__img', alt: desk.alt || ALT_DEFAULT, loading: 'eager', fetchpriority: 'high', decoding: 'async', width: desk.w || null, height: desk.h || null,
 sizes: '(max-width:991px) and (orientation:portrait) 195vw, 100vw' });
 img.setAttribute('srcset', srcsetOf(desk, 1000));
 img.style.setProperty('--pos-d', CFG.POS[desk.id] || '50% 40%');
@@ -1317,6 +1318,7 @@ safe('footer', polishFooter);
 if (!built) safe('featured', featuredToFooter);
 safe('book', bookButton);
 safe('motion', setupMotion);
+safe('logo-alt', function () { all('img').forEach(function (i) { if (!i.getAttribute('alt') && /logo/i.test(i.getAttribute('src') || '')) i.setAttribute('alt', 'Caldera Captures Photography'); }); return true; });
 setTimeout(function () { safe('reveal-safety', revealSafety); }, 400);
 } finally {
 navState();
