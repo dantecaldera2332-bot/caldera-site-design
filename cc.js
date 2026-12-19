@@ -58,7 +58,7 @@ PICKS: {
 intro: ['1Xlz5D', 'aWpnaR', 'Mrl4wj'],
 capture: ['eVEWLZ', 'v4z7nk', 'ElqrjR', 've6X4W', 'bv3X8e'],   /* 2026-12-07 owner loves the ring close-up on green: Proposals tile */
 quote: 'wqmm5E', how: 'ErKp9R', why: 'J7qKDD', faq: 'GrMw9J', band: 'ye8Wja',
-mosaic: ['R5a1bO', 'rMlw0R', '3dw4J3', 'YO4rEQ', 'o3eP03', 'ZjyPlm', '7rWELV', '6r94ok'],
+mosaic: ['R5a1bO', 'rMlw0R', '3dw4J3', 'YO4rEQ', '7boMa1', 'DrAYx1', '7rWELV', 'j1GkzM'],
 ig: ['9rmmWq', 'RrnbdM', 'Mrmmp6', 'nmPPjy', 'wa8qZm', '7rPPr9']
 },
 QUOTE_SHIFT: '0',   /* computers: the quote photo starts this far left of the screen, so the family sits left of the words ('0' = off) */
@@ -68,7 +68,7 @@ POS: {
 '9rmmWq': '50% 40%', kLQXLn: '50% 50%', '1Xlz5D': '50% 60%', aWpnaR: '55% 55%', Mrl4wj: '50% 35%',
 eVEWLZ: '60% 60%', v4z7nk: '50% 55%', ElqrjR: '55% 45%', MyXAj6: '47% 40%', ve6X4W: '50% 45%', bv3X8e: '50% 55%',
 wqmm5E: '20% 40%', ErKp9R: '55% 60%', J7qKDD: '55% 45%', GrMw9J: '50% 60%', ye8Wja: '45% 10%', ve6XbL: '50% 45%',
-R5a1bO: '55% 55%', rMlw0R: '50% 55%', '3dw4J3': '50% 70%', YO4rEQ: '55% 62%', o3eP03: '50% 50%', ZjyPlm: '50% 55%', '7rWELV': '55% 50%', '6r94ok': '50% 60%',
+R5a1bO: '55% 55%', DrAYx1: '78% 55%', rMlw0R: '50% 55%', '3dw4J3': '50% 70%', YO4rEQ: '55% 62%', ZjyPlm: '50% 55%', '7rWELV': '55% 50%', '6r94ok': '50% 60%',
 yeJPWr: '50% 50%', RrnbdM: '62% 50%', Mrmmp6: '62% 50%', nmPPjy: '28% 50%', wa8qZm: '50% 55%', '7rPPr9': '45% 60%',
 bQD6Vz: '50% 60%', o3eP03: '45% 88%', '3dwjVw': '55% 62%', QYorPW: '50% 60%', '9rOl0P': '50% 55%',
 '7mba0r': '50% 55%', DlXwVW: '45% 50%', j1GkzM: '45% 60%', rWmp1V: '50% 60%', '593dEo': '50% 60%', pznAzo: '50% 55%'
